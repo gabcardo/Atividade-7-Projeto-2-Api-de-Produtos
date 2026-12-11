@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Consulta de produtos</title>
+<style>
+    body { font-family: Arial, sans-serif; max-width: 960px; margin: 0 auto; padding: 16px; background: #f5f5f5; }
+    .filtros, nav { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: center; }
+    input, select, button { padding: 8px; font-size: 14px; }
+    #lista { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 12px; margin: 16px 0; }
+    article { background: #fff; border-radius: 8px; padding: 12px; box-shadow: 0 1px 4px #0002; }
+    article img { width: 100%; height: 150px; object-fit: contain; }
+    h1, #status { text-align: center; }
+    p { font-size: 14px; }
+</style>
+</head>
+<body>
+    <h1>Consulta de produtos</h1>
+
+    <div class="filtros">
+        <input id="nome" type="search" placeholder="Nome do produto (ex.: phone)">
+        <select id="categoria"><option value="">Todas as categorias</option></select>
+        <select id="ordem">
+            <option value="">Sem ordenação</option>
+            <option value="titulo:asc">Título (A–Z)</option>
+            <option value="titulo:desc">Título (Z–A)</option>
+            <option value="preco:asc">Menor preço</option>
+            <option value="preco:desc">Maior preço</option>
+        </select>
+        <select id="limit">
+            <option value="10">10 por página</option>
+            <option value="20">20 por página</option>
+            <option value="50">50 por página</option>
+        </select>
+        <button id="pesquisar">Pesquisar</button>
+    </div>
+
+    <p id="status"></p>
+    <div id="lista"></div>
+
+    <nav>
+        <button id="anterior">Anterior</button>
+        <span id="pagina"></span>
+        <button id="proxima">Próxima</button>
+    </nav>
+
+    <script src="script.js"></script>
+</body>
+</html>
